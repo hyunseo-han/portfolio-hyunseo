@@ -11,12 +11,7 @@ export default function Contact() {
         <p className="font-sora text-t3 font-semibold text-fg-brand uppercase tracking-[0.08em] mb-2">
           Contact
         </p>
-        <h2 className="font-sora text-t11 md:text-t12 font-bold text-fg-neutral tracking-tight mb-4">
-          함께 일하고 싶으시다면
-        </h2>
-        <p className="font-sora text-t5 text-fg-neutral-subtle leading-relaxed max-w-120 mb-9">
-          새로운 기회와 협업에 항상 열려 있습니다. 편하게 연락해주세요.
-        </p>
+        <br />
       </FadeIn>
 
       <FadeIn delay={0.15}>
