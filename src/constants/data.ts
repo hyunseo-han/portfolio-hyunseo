@@ -32,43 +32,52 @@ export interface SkillGroup {
 
 export const projects: Project[] = [
   {
-    id: "notalone-market",
-    title: "나 혼자 안 산다 (NotAlone Market)",
-    subtitle: "게시글부터 채팅과 거래 완료까지 연결한 공동구매 서비스",
-    tags: ["React", "Java", "Spring Boot", "Oracle", "MyBatis"],
+    id: "finders",
+    title: "Finders",
+    subtitle: "필름카메라 유저를 위한 현상소 탐색과 AI 사진 복원 하이브리드 앱",
+    tags: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "TanStack Query",
+      "Zustand",
+      "Tailwind CSS v4",
+      "Capacitor 8",
+    ],
     description:
-      "React 화면과 Spring Boot API를 함께 개발했습니다. 게시글 작성, 채팅, 거래 완료, 구매 내역 확인이 이어지는 흐름을 구현했습니다.",
-    role: "게시글·채팅·구매 내역 API, 검색·이미지 업로드, React 화면 연동",
+      "필름 카메라 사용자가 현상소를 탐색하고, AI로 사진을 복원하는 Capacitor 하이브리드 앱입니다.\n동일 코드베이스를 iOS와 Android에 배포했습니다.",
+    period: "2025.12 - 진행 중 / 웹 프론트엔드 4인",
+    role: "메인 페이지 / AI 사진 복원 / Capacitor iOS 패키징",
     problems: [],
     links: [
-      { label: "Backend GitHub", href: "https://github.com/NotAloneMarket/notalone-market-be" },
-      { label: "Frontend GitHub", href: "https://github.com/NotAloneMarket/notalone-market-fe" },
+      { label: "GitHub", href: "https://github.com/hyunseo-han/Finders-Web" },
     ],
     caseStudies: [
       {
-        title: "공동구매 거래 흐름 구현",
+        title: "AI 사진 복원 기능",
         purpose:
-          "게시글 작성부터 채팅과 거래 완료, 구매 내역까지 이어지는 사용자 흐름이 필요했습니다.",
+          "사용자가 사진에서 지정한 영역만 AI로 복원하는 기능입니다. 손가락으로 그린 마스크가 실제 복원 영역과 정확히 일치하고, 진행 상황을 알 수 있도록 UI부터 비동기 플로우까지 담당했습니다.",
         execution: [
-          "Spring Boot에서 게시글·채팅방·구매 내역 API를 개발하고 React 화면과 연결했습니다.",
-          "JWT/Spring Security 설정과 서버 응답 형식을 맞춰 로그인 후 거래 흐름을 점검했습니다.",
+          "고해상도(DPR > 1) 기기에서 마스크가 어긋나는 문제를 devicePixelRatio 기준 스케일링으로 해결했습니다. 원본 이미지 해상도 기준 마스크 생성 과정에서는 object-contain 레터박스 여백을 변환 행렬 오프셋에 반영했습니다.",
+          "presigned 업로드 유틸을 복원 플로우에 통합하고, 복원 요청 - 폴링으로 진행률 갱신 - 완료 시 크레딧 잔액 캐시 무효화까지 구현했습니다. 화면 이탈 시 폴링과 blob URL을 정리했습니다.",
         ],
         results: [
-          "게시글 작성, 채팅, 거래 완료, 구매 내역 조회를 하나의 흐름으로 연결했습니다.",
-          "본인 명의로 백엔드 PR 22개, 프론트엔드 PR 33개를 병합했습니다.",
+          "기기 해상도 및 이미지 종횡비와 무관하게 마스크와 복원 영역이 일치합니다.",
+          "iOS TestFlight 배포 버전에서 복원 기능이 정상 동작합니다.",
         ],
       },
       {
-        title: "검색·이미지 업로드 API 개선",
+        title: "하이브리드 웹뷰 환경 대응",
         purpose:
-          "화면의 검색 조건이 Oracle/MyBatis 조회 조건과 일치해야 했고, 게시글에 이미지를 첨부할 수 있어야 했습니다.",
+          "하나의 코드베이스를 iOS, Android, 웹 세 플랫폼에 배포하면서 OS마다 다른 웹뷰 특유의 문제를 일관되게 해결했습니다.",
         execution: [
-          "카테고리 이름 대신 ID를 전달하도록 React 요청과 Spring Boot API를 수정하고, MyBatis 쿼리의 검색 조건을 정리했습니다.",
-          "Cloudinary 설정, 이미지 업로드 서비스와 게시글 API를 연결했습니다.",
+          "탭바 높이 CSS 변수에 OS 하단 safe-area-inset을 반영해 Android 내비게이션 바와 탭바 겹침을 실기기 검증으로 해결했습니다. FAB와 토스트도 같은 변수를 참조합니다.",
+          "Android OS 내비게이션 바, iOS 홈 인디케이터, Android 15 엣지-투-엣지에 대응했습니다.",
+          "웹뷰에서 앱처럼 느껴지도록 바운스 스크롤, 탭 하이라이트, 주소창 점프를 차단했습니다.",
         ],
         results: [
-          "검색 입력과 조회 결과의 불일치를 수정했습니다.",
-          "게시글 작성 시 이미지 첨부 흐름을 구현했습니다.",
+          "iOS TestFlight, Google Play 내부 테스트, 웹 3종 동시 배포를 유지합니다.",
+          "레이아웃 상수를 CSS 변수 한 곳에 모아 이후 플랫폼 대응 수정이 단일 지점에서 끝납니다.",
         ],
       },
     ],
@@ -125,83 +134,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "finders",
-    title: "Finders",
-    subtitle: "필름카메라 유저를 위한 현상소 탐색과 AI 사진 복원 하이브리드 앱",
-    tags: [
-      "React 19",
-      "TypeScript",
-      "Vite",
-      "TanStack Query",
-      "Zustand",
-      "Tailwind CSS v4",
-      "Capacitor 8",
-    ],
-    description:
-      "필름 카메라 사용자가 현상소를 탐색하고, AI로 사진을 복원하는 Capacitor 하이브리드 앱입니다.\n동일 코드베이스를 iOS와 Android에 배포했습니다.",
-    period: "2025.12 - 진행 중 / 웹 프론트엔드 4인",
-    role: "메인 페이지 / AI 사진 복원 / Capacitor iOS 패키징",
-    problems: [],
-    links: [
-      { label: "GitHub", href: "https://github.com/hyunseo-han/Finders-Web" },
-    ],
-    caseStudies: [
-      {
-        title: "AI 사진 복원 기능",
-        purpose:
-          "사용자가 사진에서 지정한 영역만 AI로 복원하는 기능입니다. 손가락으로 그린 마스크가 실제 복원 영역과 정확히 일치하고, 진행 상황을 알 수 있도록 UI부터 비동기 플로우까지 담당했습니다.",
-        execution: [
-          "고해상도(DPR > 1) 기기에서 마스크가 어긋나는 문제를 devicePixelRatio 기준 스케일링으로 해결했습니다. 원본 이미지 해상도 기준 마스크 생성 과정에서는 object-contain 레터박스 여백을 변환 행렬 오프셋에 반영했습니다.",
-          "presigned 업로드 유틸을 복원 플로우에 통합하고, 복원 요청 - 폴링으로 진행률 갱신 - 완료 시 크레딧 잔액 캐시 무효화까지 구현했습니다. 화면 이탈 시 폴링과 blob URL을 정리했습니다.",
-        ],
-        results: [
-          "기기 해상도 및 이미지 종횡비와 무관하게 마스크와 복원 영역이 일치합니다.",
-          "iOS TestFlight 배포 버전에서 복원 기능이 정상 동작합니다.",
-        ],
-      },
-      {
-        title: "하이브리드 웹뷰 환경 대응",
-        purpose:
-          "하나의 코드베이스를 iOS, Android, 웹 세 플랫폼에 배포하면서 OS마다 다른 웹뷰 특유의 문제를 일관되게 해결했습니다.",
-        execution: [
-          "탭바 높이 CSS 변수에 OS 하단 safe-area-inset을 반영해 Android 내비게이션 바와 탭바 겹침을 실기기 검증으로 해결했습니다. FAB와 토스트도 같은 변수를 참조합니다.",
-          "Android OS 내비게이션 바, iOS 홈 인디케이터, Android 15 엣지-투-엣지에 대응했습니다.",
-          "웹뷰에서 앱처럼 느껴지도록 바운스 스크롤, 탭 하이라이트, 주소창 점프를 차단했습니다.",
-        ],
-        results: [
-          "iOS TestFlight, Google Play 내부 테스트, 웹 3종 동시 배포를 유지합니다.",
-          "레이아웃 상수를 CSS 변수 한 곳에 모아 이후 플랫폼 대응 수정이 단일 지점에서 끝납니다.",
-        ],
-      },
-    ],
-  },
-  {
-    id: "kiero",
-    title: "Kiero",
-    subtitle: "초등학생의 일정 관리와 습관 형성을 돕는 iOS 앱",
-    tags: ["Swift", "UIKit", "MVVM", "Combine", "SSE"],
-    description:
-      "일정과 미션, 보상을 연결한 게이미피케이션 서비스입니다. iOS 앱에서 오늘의 여정과 실시간 알림, 금화 미션, 소원의 우물 기능을 맡았습니다.",
-    period: "2025.12 - 진행 중 / iOS 개발 4인",
-    role: "오늘의 여정(카메라), 알림(SSE), 금화 미션, 소원의 우물, 로그아웃",
-    problems: [],
-    links: [{ label: "GitHub", href: "https://github.com/hyunseo-han/Kiero-iOS" }],
-    caseStudies: [
-      {
-        title: "미션 수행과 알림·보상 기능",
-        purpose:
-          "사용자가 카메라로 미션을 인증하고 알림과 보상 기능을 이용할 수 있도록 iOS 화면과 데이터 흐름을 구현했습니다.",
-        execution: [
-          "오늘의 여정 카메라 화면과 미션 수행 흐름을 개발했습니다.",
-          "SSE 기반 알림과 금화 미션, 소원의 우물, 로그아웃 기능을 담당했습니다.",
-        ],
-        results: [
-          "오늘의 여정과 알림·보상 기능을 iOS 앱에 구현했습니다.",
-        ],
-      },
-    ],
-  },
-  {
     id: "vitacheck",
     title: "VitaCheck",
     subtitle: "영양제 성분 정보와 조합 관리 웹 서비스",
@@ -252,26 +184,69 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "movielens",
-    title: "MovieLens 추천 모델 실험",
-    subtitle: "SVD와 KNN 추천 방식을 비교한 Machine Learning 학습 프로젝트",
-    tags: ["MovieLens", "SVD", "KNN", "RMSE"],
+    id: "notalone-market",
+    title: "나 혼자 안 산다 (NotAlone Market)",
+    subtitle: "게시글부터 채팅과 거래 완료까지 연결한 공동구매 서비스",
+    tags: ["React", "Java", "Spring Boot", "Oracle", "MyBatis"],
     description:
-      "CSUSB 교환학생 Machine Learning 수업에서 데이터 전처리부터 추천 모델 평가까지 수행한 개인 학습 프로젝트입니다.",
-    role: "데이터 전처리, SVD·장르 기반 KNN 구현, RMSE 평가",
+      "React 화면과 Spring Boot API를 함께 개발했습니다. 게시글 작성, 채팅, 거래 완료, 구매 내역 확인이 이어지는 흐름을 구현했습니다.",
+    role: "게시글·채팅·구매 내역 API, 검색·이미지 업로드, React 화면 연동",
     problems: [],
+    links: [
+      { label: "Backend GitHub", href: "https://github.com/NotAloneMarket/notalone-market-be" },
+      { label: "Frontend GitHub", href: "https://github.com/NotAloneMarket/notalone-market-fe" },
+    ],
     caseStudies: [
       {
-        title: "개인화 추천 방식 비교",
+        title: "공동구매 거래 흐름 구현",
         purpose:
-          "MovieLens의 사용자 평점과 장르 정보로 개인화 추천 방식을 비교하고 평가 기준에 따라 결과를 해석했습니다.",
+          "게시글 작성부터 채팅과 거래 완료, 구매 내역까지 이어지는 사용자 흐름이 필요했습니다.",
         execution: [
-          "MovieLens 데이터를 전처리하고 SVD 협업 필터링과 장르 기반 KNN 추천 방식을 구현했습니다.",
-          "RMSE로 예측 성능을 비교하고 사용자별 추천 결과를 확인했습니다.",
+          "Spring Boot에서 게시글·채팅방·구매 내역 API를 개발하고 React 화면과 연결했습니다.",
+          "JWT/Spring Security 설정과 서버 응답 형식을 맞춰 로그인 후 거래 흐름을 점검했습니다.",
         ],
         results: [
-          "전처리, 모델 구현, RMSE 평가까지 추천 시스템의 실험 흐름을 수행했습니다.",
-          "데이터 특성과 평가 기준이 추천 결과 해석에 미치는 영향을 정리했습니다.",
+          "게시글 작성, 채팅, 거래 완료, 구매 내역 조회를 하나의 흐름으로 연결했습니다.",
+          "본인 명의로 백엔드 PR 22개, 프론트엔드 PR 33개를 병합했습니다.",
+        ],
+      },
+      {
+        title: "검색·이미지 업로드 API 개선",
+        purpose:
+          "화면의 검색 조건이 Oracle/MyBatis 조회 조건과 일치해야 했고, 게시글에 이미지를 첨부할 수 있어야 했습니다.",
+        execution: [
+          "카테고리 이름 대신 ID를 전달하도록 React 요청과 Spring Boot API를 수정하고, MyBatis 쿼리의 검색 조건을 정리했습니다.",
+          "Cloudinary 설정, 이미지 업로드 서비스와 게시글 API를 연결했습니다.",
+        ],
+        results: [
+          "검색 입력과 조회 결과의 불일치를 수정했습니다.",
+          "게시글 작성 시 이미지 첨부 흐름을 구현했습니다.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "kiero",
+    title: "Kiero",
+    subtitle: "초등학생의 일정 관리와 습관 형성을 돕는 iOS 앱",
+    tags: ["Swift", "UIKit", "MVVM", "Combine", "SSE"],
+    description:
+      "일정과 미션, 보상을 연결한 게이미피케이션 서비스입니다. iOS 앱에서 오늘의 여정과 실시간 알림, 금화 미션, 소원의 우물 기능을 맡았습니다.",
+    period: "2025.12 - 진행 중 / iOS 개발 4인",
+    role: "오늘의 여정(카메라), 알림(SSE), 금화 미션, 소원의 우물, 로그아웃",
+    problems: [],
+    links: [{ label: "GitHub", href: "https://github.com/hyunseo-han/Kiero-iOS" }],
+    caseStudies: [
+      {
+        title: "미션 수행과 알림·보상 기능",
+        purpose:
+          "사용자가 카메라로 미션을 인증하고 알림과 보상 기능을 이용할 수 있도록 iOS 화면과 데이터 흐름을 구현했습니다.",
+        execution: [
+          "오늘의 여정 카메라 화면과 미션 수행 흐름을 개발했습니다.",
+          "SSE 기반 알림과 금화 미션, 소원의 우물, 로그아웃 기능을 담당했습니다.",
+        ],
+        results: [
+          "오늘의 여정과 알림·보상 기능을 iOS 앱에 구현했습니다.",
         ],
       },
     ],
