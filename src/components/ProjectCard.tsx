@@ -1,6 +1,15 @@
 import { useState } from "react";
 import type { Project } from "../constants";
 
+const linkStyles = {
+  github: "mask-[url(/github.svg)] group-hover:bg-fg-brand",
+  youtube: "mask-[url(/youtube.svg)] group-hover:bg-[#ff0033]",
+  apple: "mask-[url(/apple.svg)] group-hover:bg-black",
+  googlePlay: "mask-[url(/google-play.svg)] group-hover:bg-[#01875f]",
+  team: "mask-[url(/team.svg)] group-hover:bg-fg-brand",
+  globe: "mask-[url(/globe.svg)] group-hover:bg-fg-brand",
+};
+
 interface ProjectCardProps {
   project: Project;
 }
@@ -88,7 +97,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="font-sora text-t2 font-semibold text-palette-static-white bg-[color:var(--seed-color-palette-blue-600)] hover:bg-[color:var(--seed-color-palette-blue-700)] px-4 py-2 rounded-r1_5 transition-colors"
+                className="font-sora text-t2 font-semibold text-palette-static-white bg-(--seed-color-palette-blue-600) hover:bg-(--seed-color-palette-blue-700) px-4 py-2 rounded-r1_5 transition-colors"
               >
                 Demo
               </a>
@@ -100,9 +109,17 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="font-sora text-t2 font-semibold text-palette-static-white bg-[color:var(--seed-color-palette-blue-600)] hover:bg-[color:var(--seed-color-palette-blue-700)] px-4 py-2 rounded-r1_5 transition-colors"
+                aria-label={`${project.title} ${link.label}`}
+                title={`${project.title} ${link.label}`}
+                className="group inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-full px-1 font-sora text-t3 font-semibold text-fg-neutral transition-colors hover:text-fg-brand"
               >
-                {link.label}
+                <span
+                  aria-hidden="true"
+                  className={`size-7 bg-current mask-contain mask-center mask-no-repeat transition-colors ${linkStyles[link.icon]}`}
+                />
+                {link.icon === "github"
+                  ? link.label.replace(/ ?GitHub$/, "")
+                  : <span className="whitespace-nowrap">{link.label}</span>}
               </a>
             ))}
           </div>

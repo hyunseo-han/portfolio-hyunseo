@@ -24,7 +24,11 @@ export interface Project {
   role?: string;
   caseStudies?: CaseStudy[];
   demo?: string;
-  links?: { label: string; href: string }[];
+  links?: {
+    label: string;
+    href: string;
+    icon: "github" | "youtube" | "apple" | "googlePlay" | "globe" | "team";
+  }[];
 }
 
 export interface SkillGroup {
@@ -53,7 +57,26 @@ export const projects: Project[] = [
     role: "메인 페이지 / AI 사진 복원(React, Spring Boot) / Capacitor iOS 패키징",
     problems: [],
     links: [
-      { label: "GitHub", href: "https://github.com/hyunseo-han/Finders-Web" },
+      {
+        label: "GitHub",
+        icon: "github",
+        href: "https://github.com/Finders-Official/FE",
+      },
+      {
+        label: "시연영상",
+        icon: "youtube",
+        href: "https://youtu.be/qSl4fJkRPK4",
+      },
+      {
+        label: "iOS App Store",
+        icon: "apple",
+        href: "https://apps.apple.com/kr/app/finders/id6775152930",
+      },
+      {
+        label: "Google Play Store",
+        icon: "googlePlay",
+        href: "https://play.google.com/store/apps/details?id=com.finders",
+      },
     ],
     caseStudies: [
       {
@@ -125,7 +148,21 @@ export const projects: Project[] = [
     role: "지원 현황 / 매칭 현황 / 매칭 기간 설정 페이지, 소개 랜딩페이지,\n코드베이스 FSD 재구조화 주도",
     problems: [],
     links: [
-      { label: "GitHub", href: "https://github.com/UMC-PRODUCT/umc-product-web-v2" },
+      {
+        label: "GitHub",
+        icon: "github",
+        href: "https://github.com/UMC-PRODUCT/umc-product-web-v2",
+      },
+      {
+        label: "UMC 소개",
+        icon: "globe",
+        href: "https://university.neordinary.com/",
+      },
+      {
+        label: "2기 Web팀",
+        icon: "team",
+        href: "https://university.neordinary.com/about/umc-product?generation=2&team=web",
+      },
     ],
     caseStudies: [
       {
@@ -174,7 +211,11 @@ export const projects: Project[] = [
     role: "인증(자체 로그인, 소셜 로그인, 약관 동의), 웹푸시 알림,\nPWA, 배포 파이프라인",
     problems: [],
     links: [
-      { label: "GitHub", href: "https://github.com/VitaCheck/vitacheck-fe" },
+      {
+        label: "GitHub",
+        icon: "github",
+        href: "https://github.com/VitaCheck/vitacheck-fe",
+      },
     ],
     caseStudies: [
       {
@@ -217,8 +258,16 @@ export const projects: Project[] = [
     role: "게시글·채팅·구매 내역 API, 검색·이미지 업로드, React 화면 연동",
     problems: [],
     links: [
-      { label: "Backend GitHub", href: "https://github.com/NotAloneMarket/notalone-market-be" },
-      { label: "Frontend GitHub", href: "https://github.com/NotAloneMarket/notalone-market-fe" },
+      {
+        label: "Backend GitHub",
+        icon: "github",
+        href: "https://github.com/NotAloneMarket/notalone-market-be",
+      },
+      {
+        label: "Frontend GitHub",
+        icon: "github",
+        href: "https://github.com/NotAloneMarket/notalone-market-fe",
+      },
     ],
     caseStudies: [
       {
@@ -258,7 +307,13 @@ export const projects: Project[] = [
     period: "2025.12 - 진행 중 / iOS 개발 4인",
     role: "오늘의 여정(카메라), 알림(SSE), 금화 미션, 소원의 우물, 로그아웃",
     problems: [],
-    links: [{ label: "GitHub", href: "https://github.com/hyunseo-han/Kiero-iOS" }],
+    links: [
+      {
+        label: "GitHub",
+        icon: "github",
+        href: "https://github.com/Team-Kiero/Kiero-iOS",
+      },
+    ],
     caseStudies: [
       {
         title: "SSE 이벤트 구독 누락과 중복 판정 오류 해결",
