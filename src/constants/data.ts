@@ -283,7 +283,7 @@ export const stats = [
   {
     num: "5+",
     label: "팀 프로젝트",
-    desc: "나 혼자 안 산다, UMC Product, Finders, Kiero, VitaCheck",
+    desc: projects.map(({ title }) => title.split(" (")[0]).join(", "),
   },
   {
     num: "6+",
@@ -293,7 +293,7 @@ export const stats = [
   {
     num: "700+",
     label: "서비스 사용자",
-    desc: "",
+    desc: "전국 UMC 회원을 위한\n동아리 운영 플랫폼",
   },
 ];
 
