@@ -10,27 +10,33 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <div
-      className="bg-bg-layer-default border border-stroke-neutral-muted rounded-r2 overflow-hidden cursor-pointer transition-colors duration-300 hover:border-[color:var(--seed-color-palette-blue-400)]"
+      className="bg-bg-layer-default border border-stroke-neutral-muted rounded-r2 overflow-hidden cursor-pointer transition-colors duration-300 hover:border-(--seed-color-palette-blue-400)"
       onClick={() => setExpanded(!expanded)}
     >
       <div className="p-6 md:px-7">
         {/* Header */}
-        <div className="flex justify-between items-start">
+        <div className="flex justify-between items-start gap-3">
           <div>
-            <h3 className="font-sora text-t9 font-bold text-[color:var(--seed-color-palette-blue-1000)] tracking-tight">
+            <h3 className="font-sora text-t9 font-bold text-(--seed-color-palette-blue-1000) tracking-tight">
               {project.title}
             </h3>
             <p className="font-sora text-t4 text-fg-neutral-subtle mt-1.5">
               {project.subtitle}
             </p>
           </div>
-          <span
-            className={`text-t9 text-[color:var(--seed-color-palette-blue-600)] transition-transform duration-300 select-none ${
-              expanded ? "rotate-180" : ""
-            }`}
+          <button
+            type="button"
+            aria-label={`${project.title} 상세 내용`}
+            aria-expanded={expanded}
+            className="grid size-8 shrink-0 cursor-pointer place-items-center bg-transparent"
           >
-            ⌄
-          </span>
+            <span
+              aria-hidden="true"
+              className={`size-6 bg-(--seed-color-palette-blue-600) mask-[url(/chevron-down.svg)] mask-center mask-no-repeat transition-transform duration-300 motion-reduce:transition-none ${
+                expanded ? "rotate-180" : ""
+              }`}
+            />
+          </button>
         </div>
 
         {/* Tags */}
@@ -38,7 +44,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="font-sora text-t2 font-medium text-[color:var(--seed-color-palette-blue-700)] bg-[color:var(--seed-color-palette-blue-100)] border border-[color:var(--seed-color-palette-blue-200)] px-3 py-1 rounded-full"
+              className="font-sora text-t2 font-medium text-(--seed-color-palette-blue-700) bg-(--seed-color-palette-blue-100) border border-(--seed-color-palette-blue-200) px-3 py-1 rounded-full"
             >
               {tag}
             </span>
