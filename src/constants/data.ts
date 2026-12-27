@@ -398,7 +398,6 @@ export const contactLinks = [
 export const navLinks = ["About", "Projects", "Skills", "Contact"];
 
 export const typingTexts = [
-  "개발자",
-  "주니어중에 실행력이 가장 빠른",
+  "주니어중에 실행력이 가장 빠른 개발자",
   "한현서입니다",
 ];
