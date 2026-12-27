@@ -116,39 +116,44 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 <div className="flex flex-col gap-10">
                   {project.caseStudies.map((study) => (
                     <article key={study.title}>
-                      <p className="font-sora text-t4 font-semibold text-[color:var(--seed-color-palette-blue-1000)] mb-3">
+                      <p className="font-sora text-t4 font-semibold text-(--seed-color-palette-blue-1000) mb-3">
                         {study.title}
                       </p>
-                      {study.purpose && (
-                        <div className="mb-4">
-                          <span className="font-sora text-t1 font-semibold text-[color:var(--seed-color-palette-blue-700)] uppercase tracking-wide">
-                            목적
-                          </span>
-                          <p className="font-sora text-t3 text-fg-neutral-muted leading-relaxed mt-1">
-                            {study.purpose}
-                          </p>
-                        </div>
+                      {study.overview && (
+                        <p className="font-sora text-t3 text-fg-neutral-muted leading-relaxed whitespace-pre-line mb-4">
+                          {study.overview}
+                        </p>
                       )}
                       <div className="mb-4">
-                        <span className="font-sora text-t1 font-semibold text-[color:var(--seed-color-palette-blue-700)] uppercase tracking-wide">
-                          실행
+                        <span className="font-sora text-t1 font-semibold text-(--seed-color-palette-blue-700) uppercase tracking-wide">
+                          01 / 문제
                         </span>
-                        <ul className="mt-1 space-y-2 list-disc pl-5 font-sora text-t3 text-fg-neutral-muted leading-relaxed">
-                          {study.execution.map((item) => (
-                            <li key={item}>{item}</li>
-                          ))}
-                        </ul>
+                        <p className="font-sora text-t3 text-fg-neutral-muted leading-relaxed mt-1">
+                          {study.problem}
+                        </p>
                       </div>
-                      <div>
-                        <span className="font-sora text-t1 font-semibold text-[color:var(--seed-color-palette-blue-700)] uppercase tracking-wide">
-                          결과
-                        </span>
-                        <ul className="mt-1 space-y-2 list-disc pl-5 font-sora text-t3 text-fg-neutral-muted leading-relaxed">
-                          {study.results.map((item) => (
-                            <li key={item}>{item}</li>
-                          ))}
-                        </ul>
-                      </div>
+                      {[
+                        { label: "02 / 해결 과정", items: study.execution },
+                        { label: "03 / 결과", items: study.results },
+                        {
+                          label: "04 / 그 밖에 맡은 기능",
+                          items: study.contributions,
+                        },
+                      ].map(
+                        ({ label, items }) =>
+                          items && (
+                            <div key={label} className="mb-4 last:mb-0">
+                              <span className="font-sora text-t1 font-semibold text-(--seed-color-palette-blue-700) uppercase tracking-wide">
+                                {label}
+                              </span>
+                              <ul className="mt-1 space-y-2 list-disc pl-5 font-sora text-t3 text-fg-neutral-muted leading-relaxed">
+                                {items.map((item) => (
+                                  <li key={item}>{item}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          ),
+                      )}
                     </article>
                   ))}
                 </div>
